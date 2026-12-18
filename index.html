@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星光圣诞 · A Little Christmas Magic</title>
+<link rel="stylesheet" href="music.css?v=20261218c">
+<style>
+:root{color-scheme:dark;--gold:#e6c58d;--muted:#9baca5}*{box-sizing:border-box}body{margin:0;background:#050e0e;color:#f5ecda;font-family:"Microsoft YaHei",system-ui,sans-serif;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.grain{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 25%,#020909b0 100%)}header{position:fixed;top:32px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand{font-family:Georgia,serif;font-size:19px;letter-spacing:3px}.edition{font-size:12px;color:var(--muted);letter-spacing:3px}.intro{position:fixed;left:8%;top:30%;max-width:350px;pointer-events:none}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:5px}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(46px,5.8vw,88px);line-height:1.03;letter-spacing:-3px;margin:24px 0}h1 em{font-weight:400;color:var(--gold)}.wish{font-size:15px;line-height:2.2;color:#b4c1b8;margin-top:28px;letter-spacing:2px}.controls{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}button{font:inherit;font-size:14px;color:#e7d8b9;border:1px solid #ac956147;border-radius:30px;padding:13px 23px;background:#112020aa;backdrop-filter:blur(12px);cursor:pointer;transition:.25s}button:hover{background:#294035;border-color:#d8b878}button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}.primary{background:#e6c58d;color:#17231b;border-color:#e6c58d}.hint{position:fixed;bottom:21px;width:100%;text-align:center;color:#7e958b;font-size:12px;letter-spacing:2px;pointer-events:none}.side{position:fixed;right:35px;top:50%;writing-mode:vertical-rl;letter-spacing:5px;color:#789083;font:12px Georgia,serif}dialog{width:min(440px,88vw);padding:45px 32px;text-align:center;background:#102220;color:#ece2ce;border:1px solid #ae946659;border-radius:18px;box-shadow:0 0 100px #0008}dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}dialog h2{font:italic 36px Georgia,serif;color:var(--gold)}dialog p{font-size:16px;line-height:2.2}dialog .star{font-size:35px;color:var(--gold)}.footer-mark{position:fixed;bottom:30px;left:40px;color:#637c70;font:12px Georgia,serif;letter-spacing:2px}@media(max-width:760px){header{top:24px;left:22px;right:22px}.edition{font-size:10px;letter-spacing:1px}.intro{top:90px;left:0;text-align:center;width:100%;max-width:none}h1{font-size:44px;letter-spacing:-1px;margin:12px 0}h1 br{display:none}h1 em{margin-left:8px}.eyebrow{font-size:10px;letter-spacing:3px}.wish{font-size:13px;line-height:1.8;margin:14px 0}.side,.footer-mark{display:none}.controls{bottom:53px;gap:7px}button{padding:12px 15px;font-size:13px}.hint{font-size:10px;letter-spacing:1px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="可拖动旋转的金绿色粒子圣诞树"></canvas><div class="grain"></div>
+<header><div class="brand">✧ NOËL</div><div class="edition">A LITTLE CHRISTMAS MAGIC</div></header>
+<section class="intro"><div class="eyebrow">为你点亮 · 一整个冬天</div><h1>Merry<br><em>Christmas.</em></h1><p class="wish">把心愿藏进星光里，<br>愿你所遇皆暖，所行皆坦途。</p></section>
+<div class="side">EVERY LITTLE LIGHT IS A WISH</div>
+<div class="controls"><button id="burst" class="primary">✧ 星光散开</button><button id="palette">切换色彩</button><button id="gift">打开祝福</button></div>
+<div class="hint">拖动旋转 · 滚轮缩放 · 点击树身释放星光</div><div class="footer-mark">MADE OF STARDUST & LOVE</div>
+<dialog id="letter"><div class="star">✧</div><h2>A wish for you.</h2><p>愿这个冬天，<br>有人与你分享温暖，<br>有小小的惊喜，也有长久的欢喜。<br><br>圣诞快乐，万事胜意。</p><button id="close">收下这份祝福</button></dialog>
+<details id="music-player" class="music-player">
+<summary aria-label="背景音乐 Santa Tell Me"><span class="music-note" aria-hidden="true">♫</span><span class="music-track"><strong id="music-title">Santa Tell Me</strong><span class="music-artist">Ariana Grande</span></span><span class="music-chevron" aria-hidden="true">⌄</span></summary>
+<div class="music-body"><label class="music-list-label" for="music-playlist">切换歌曲</label><select id="music-playlist" aria-label="切换歌曲"><option value="santa">Santa Tell Me · Ariana Grande</option><option value="christmas">圣诞结 · 陈奕迅</option><option value="christmasList">Christmas List · Anson Seabra</option><option value="mistletoe">Mistletoe · Justin Bieber</option><option value="berries">浆果 · TINY7</option></select><p id="music-status" role="status">已就绪 · 列表循环</p><div class="music-actions"><button id="music-toggle" aria-pressed="false">播放音乐</button><button id="music-choose">导入歌曲</button></div><label class="music-volume">音量<input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="背景音乐音量"><output id="music-volume-value">35%</output></label></div>
+<input id="music-file" type="file" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" hidden><audio id="background-music" src="music/santa-tell-me.mp3" preload="metadata"></audio>
+</details>
+<script type="module" src="app.js?v=20261218f"></script>
+<script type="module" src="music.mjs?v=20261218f"></script>
+
+</body>
+</html>
